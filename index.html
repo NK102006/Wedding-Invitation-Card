@@ -98,20 +98,37 @@ position:fixed;inset:0;z-index:50;overflow:hidden;transform-origin:50% 48%;trans
 
 /* couple */
 #couple{background:var(--wash)}
-.pair{--w:min(43vw,calc((100dvh - 290px)*.72),420px);display:grid;grid-template-columns:repeat(2,var(--w));justify-content:center;gap:clamp(12px,2.4vw,32px);margin-top:clamp(20px,4dvh,40px)}
-.win{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:50%;background:var(--paper);border:7px solid var(--paper);outline:1px solid var(--line)}
-@media(max-aspect-ratio:1/1){.win{aspect-ratio:auto;height:min(40dvh,calc(var(--w)*1.55))}}
+#couple{overflow:hidden;align-content:start}#couple .in{width:100%;max-width:none}#couple h2{position:relative;z-index:1}
+/* each photo is an arched window; the garland artwork is drawn for a 235 x 370 arch */
+.pair{--h:min(100dvh - 222px,(50vw - 250px)*1.5,700px);--w:calc(var(--h)*.635);display:flex;justify-content:center;gap:clamp(20px,3vw,48px);margin-top:clamp(34px,6.5dvh,62px)}
+.who{display:flex;gap:calc(var(--w)*.17);text-align:left}.who+.who{flex-direction:row-reverse;text-align:right}
+.frame{position:relative;flex:none;width:var(--w);height:var(--h)}.vine{position:absolute;width:212.8%;max-width:none;left:-56.4%;top:-29.7%;pointer-events:none;clip-path:inset(100% 0 0);transition:clip-path 2.6s cubic-bezier(.3,0,.2,1) .5s}.seen+.vine{clip-path:inset(0)}
+.bio{width:clamp(150px,15vw,280px);padding-top:calc(var(--h)*.2)}.who+.who .bio{align-self:flex-end;padding:0 0 calc(var(--h)*.2)}
+.win{position:absolute;inset:0;overflow:hidden;border-radius:999px 999px 0 0;background:var(--paper)}
+#couple .meadow{height:clamp(150px,30dvh,330px)}
+@media(max-aspect-ratio:1/1){.pair{--h:min((100dvh - 214px)/2,69vw,480px);flex-direction:column;align-items:center;gap:clamp(26px,4.6dvh,44px)}.who{align-items:center;gap:calc(var(--w)*.2)}.bio,.who+.who .bio{width:min(38vw,240px);padding:0;align-self:center}}
 .pane,.pane>img{position:absolute;inset:0;width:100%;height:100%}.pane>img{object-fit:cover}
 .leaf{position:absolute;top:0;bottom:0;width:50.5%;background:var(--lilac);transition:transform 1.8s cubic-bezier(.7,0,.2,1) .3s}.leaf.l{left:0}.leaf.r{right:0}
 .pair>:last-child .leaf{background:var(--sage)}.seen .leaf.l{transform:translateX(-101%)}.seen .leaf.r{transform:translateX(101%)}
-.pair h3{font:400 clamp(38px,4vw,54px)/1.1 var(--script);letter-spacing:0;color:var(--plum);margin-top:10px}.pair p{max-width:17em;margin:2px auto 0;line-height:1.35;font-size:clamp(15px,1.3vw,18px)}
+.pair h3{font:400 clamp(52px,5.4vw,84px)/1 var(--script);letter-spacing:0;color:var(--plum)}.pair p{margin:16px 0 0;line-height:1.4;font-size:clamp(15px,1.3vw,22px);text-wrap:balance}
 
 /* album */
-#album{background:var(--sage)}
-.shots{display:grid;grid-template:repeat(2,minmax(0,1fr))/1fr 1.5fr 1fr;gap:clamp(10px,1.4vw,18px);height:min(68dvh,720px);margin-top:clamp(18px,4dvh,38px)}
-.shots img{width:100%;height:100%;object-fit:cover;border-radius:6px;border:6px solid var(--paper);box-shadow:0 10px 26px -10px #3d335755}
-.shots img:nth-child(1){grid-row:1/3}.shots img:nth-child(2){grid-area:1/3/3}
-@media(max-aspect-ratio:1/1){.shots{grid-template:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)/1fr 1fr;height:min(72dvh,100dvh - 150px)}.shots img:nth-child(1),.shots img:nth-child(2){grid-area:auto}.shots img:nth-child(n+3){grid-column:1/3}}
+#album{overflow:hidden;align-content:start;background:linear-gradient(#efe9f9,#f7f1f8 45%,var(--sage))}#album .in{max-width:none}#album h2{position:relative;z-index:1}#album .meadow{height:clamp(130px,26dvh,280px)}
+/* prints pegged along a string. --w is the length of the string, --sag its dip, --y how far down the dip each print hangs */
+.shots{--w:min(94vw,(100dvh - 250px)*2.75);--sag:clamp(24px,6dvh,60px);position:relative;z-index:1;width:var(--w);left:50%;transform:translateX(-50%);display:flex;justify-content:space-between;align-items:start;margin-top:clamp(16px,4dvh,44px)}
+.string{position:absolute;left:0;top:0;width:100%;height:var(--sag);overflow:visible;fill:none;stroke:#86a68f;stroke-width:2;pointer-events:none}.string+.string,.string+.string+.string{display:none}
+.print{--p:calc(var(--w)*.0085);position:relative;width:21%;margin:calc(var(--sag)*var(--y)) 0 0;padding:var(--p) var(--p) calc(var(--p)*3.4);border:0;border-radius:3px;background:var(--paper);box-shadow:0 14px 30px -14px #3d335780,0 1px 3px #3d335722;cursor:zoom-in;rotate:var(--r);transform-origin:50% 0;transition:rotate .5s,scale .5s}
+.print img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--mist)}.print:nth-of-type(n+3){width:27%}.print:nth-of-type(n+3) img{aspect-ratio:5/4}
+.print::before{content:"";position:absolute;z-index:1;left:50%;top:0;width:clamp(26px,2.6vw,38px);aspect-ratio:1;translate:-50% -55%;background:url(photos/floret.webp) 50%/contain no-repeat;filter:drop-shadow(0 2px 2px #3d335740)}
+.print:nth-of-type(1){--y:.45;--r:-2deg}.print:nth-of-type(3){--y:.93;--r:1.6deg;order:1}.print:nth-of-type(2){--y:.95;--r:-1.4deg;order:2}.print:nth-of-type(4){--y:.53;--r:2.2deg;order:3}
+@media(hover:hover){.print:hover{rotate:0deg;scale:1.04;z-index:2}}
+.shots.in-view .print{animation:swing 3.2s cubic-bezier(.3,0,.4,1) calc(var(--i)*.14s) backwards}
+@keyframes swing{0%{transform:rotate(9deg)}18%{transform:rotate(-6deg)}38%{transform:rotate(4deg)}58%{transform:rotate(-2.4deg)}78%{transform:rotate(1.2deg)}100%{transform:none}}
+@media(max-aspect-ratio:1/1){.shots{--w:min(92vw,(88dvh - 112px)/1.75);--sag:clamp(16px,3dvh,34px);display:grid;grid-template-columns:1fr 1fr;row-gap:clamp(8px,1.6dvh,20px);justify-items:center}.string,.string+.string,.string+.string+.string{display:block;position:static;grid-area:1/1/2/3}.string+.string{grid-row:2}.string+.string+.string{grid-row:3}
+.print{--p:calc(var(--w)*.018);width:88%}.print:nth-of-type(1),.print:nth-of-type(2){--y:.75;grid-area:1/1}.print:nth-of-type(2){grid-column:2}.print:nth-of-type(n+3){--y:.9;width:66%;grid-area:2/1/3/3;justify-self:end}.print:nth-of-type(4){grid-row:3;justify-self:start}.print:nth-of-type(n+3) img{aspect-ratio:3/2}}
+#look{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:#2f2745e8;overflow:hidden;touch-action:none}#look[open]{display:grid;place-items:center}#look::backdrop{background:none}
+#look img{max-width:min(94vw,1100px);max-height:calc(100dvh - 150px);border:clamp(6px,1vw,12px) solid var(--paper);border-radius:3px;margin-bottom:64px}
+#look div{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:12px}#look button{min-width:52px;height:48px;padding:0 20px;border:0;border-radius:99px;background:var(--paper);color:var(--ink);font:500 17px/1 var(--text);cursor:pointer}#look :focus-visible{outline:3px solid #cbb8f0;outline-offset:3px}
 
 /* date */
 #date{background:var(--wash);overflow:clip}
@@ -192,7 +209,7 @@ input[type=text]:focus,textarea:focus{outline:0;border-color:var(--ink)}
 .fab{position:fixed;right:14px;bottom:14px;z-index:30}.fab button{width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--paper);color:var(--plum);box-shadow:0 0 0 1px var(--line),0 6px 18px -6px #6d579f66;cursor:pointer}
 #snd[aria-pressed=false] .on1{display:none}#snd[aria-pressed=true] .off1{display:none}
 .motion section:not(.live) img{animation-play-state:paused}
-@media(max-height:480px){.band{padding-block:8px}h2{font-size:24px}.pair{--w:calc((100dvh - 178px)*.75);column-gap:90px;margin-top:8px}.pair h3{font-size:32px;margin-top:2px}.pair p{font-size:14px;margin-inline:-40px}.road h2{top:14px;font-size:16px}.scroll{top:47%;width:40vw}.sheet h3{font-size:28px}.sheet .means{font-size:16px;margin-bottom:.3em}.sheet p{font-size:14px;line-height:1.35}.sheet a{margin-top:6px;min-height:44px}.dots{bottom:2px}.scratch{height:120px;margin-block:8px 0}.pic{height:80dvh}}
+@media(max-height:480px){.band{padding-block:8px}h2{font-size:24px}.pair{--h:calc(100dvh - 120px);margin-top:26px}.pair h3{font-size:42px}.pair p{font-size:14px;margin-top:10px}.bio{width:170px}#couple .meadow{height:120px}.shots{--w:min(86vw,(100dvh - 118px)*2.75);margin-top:10px}#album .meadow{height:80px}.road h2{top:14px;font-size:16px}.scroll{top:47%;width:40vw}.sheet h3{font-size:28px}.sheet .means{font-size:16px;margin-bottom:.3em}.sheet p{font-size:14px;line-height:1.35}.sheet a{margin-top:6px;min-height:44px}.dots{bottom:2px}.scratch{height:120px;margin-block:8px 0}.pic{height:80dvh}}
 @media(max-height:480px) and (min-width:600px){form{--gap:7px;max-width:760px;padding-block:12px 4px}.part:first-child{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap) 28px;align-content:center}.count{grid-column:1/-1}.evs{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.stop.b{--n:.34}#hero,.stage{height:134dvh}.names{inset:auto 0 34dvh}.pray{opacity:1;height:34dvh;padding-top:3dvh}#petals{display:none}}
 </style></head>
@@ -216,9 +233,10 @@ input[type=text]:focus,textarea:focus{outline:0;border-color:var(--ink)}
 
 <section id="duo" class="page" aria-label="The bride and the groom"><img data-src="photos/field.webp" alt="Pooja and Ninad walking hand in hand through a lavender field"><div class="vows" id="vows"><div class="one"><h2 id="bname"></h2></div><div class="weds">weds</div><div class="one him"><h2 id="hname"></h2></div></div></section>
 
-<section id="couple" class="band page"><div class="in"><h2 id="pairh">The bride and the groom</h2><div class="pair" id="pair"></div></div></section>
+<section id="couple" class="band page"><div class="in"><h2 id="pairh">The bride and the groom</h2><div class="pair" id="pair"></div></div><div class="meadow"></div></section>
 
-<section id="album" class="band page"><div class="in"><h2>A day in the lavender</h2><div class="shots" id="shots"></div></div></section>
+<section id="album" class="band page"><div class="in"><h2>A day in the lavender</h2><div class="shots" id="shots"></div></div><div class="meadow"></div></section>
+<dialog id="look" aria-label="Photo"><img alt=""><div><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-go="0">Close</button></div></dialog>
 
 <section id="date" class="band page"><div class="in"><h2>Scratch the card to find the date</h2><img class="sprig" data-src="photos/sprig.webp" alt="">
 <div class="scratch"><div><b id="dnum"></b><span id="dtxt"></span></div><canvas id="foil" aria-hidden="true"></canvas></div>
@@ -262,7 +280,7 @@ const WEDDING = {
   venue:'Belicia Greens Party Plot', address:'Behind Vaishnodevi Temple, S.G. Highway, Vaishnodevi Circle, Ahmedabad',
   travel:'',
   stay:'',
-  venuePhoto:'',                                // a photo of the venue, e.g. photos/venue.jpg
+  venuePhoto:'',                         // a photo of the venue, e.g. photos/venue.jpg
   mapSearch:'Belicia Greens Party Plot, Vaishnodevi Circle, Ahmedabad', replyBy:'',
   whatsapp:'',                                  // your number with country code, digits only, e.g. 91XXXXXXXXXX
   music:'',                                     // your own song file, e.g. song.mp3 (blank plays the built-in tune)

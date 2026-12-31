@@ -11,7 +11,7 @@ $('sub').textContent=named?'are getting married'+(W.city?` in ${W.city}`:''):'Yo
 $('from').textContent=named?`With love,\n${W.bride} & ${W.groom}`:'With love from both our families';
 all('.face').forEach(e=>e.innerHTML=(named?[W.bride,W.groom]:['शुभ','विवाह']).map(x=>`<b>${esc(x)}</b>`).join(''));
 if(W.togetherPhoto)put('both',`<img data-src="${esc(W.togetherPhoto)}" alt="${esc(named?couple+' together':'The couple together')}">`);
-put('shots',(W.album||[]).map(p=>`<img data-src="${esc(p)}" alt="${esc(named?couple:'The couple')}">`).join(''));$('album').hidden=!W.album?.length;
+put('shots','<svg class="string" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M-60 -38.4Q50 58.4 160 -38.4"/></svg>'.repeat(3)+(W.album||[]).map((p,i)=>`<button type="button" class="print" style="--i:${i}" aria-label="See photo ${i+1} larger"><img data-src="${esc(p)}" alt="${esc(named?couple:'The couple')}"></button>`).join(''));$('album').hidden=!W.album?.length;
 $('venue').hidden=!(W.venue||W.address);$('map').hidden=!(W.mapSearch||W.address);
 
 /* ---------- lazy loading: a picture waits in data-src until it is needed ---------- */
@@ -36,9 +36,20 @@ $('open').onclick=()=>{$('open').onclick=null;$('main').inert=false;music(true);
   Promise.all([new Promise(r=>setTimeout(r,wait)),soon(Promise.all([...$('hero').querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))),5000)]).then(()=>{enter();setTimeout(()=>burst(36),calm?0:2300)})};
 if(location.hash.length>1){D.remove();setTimeout(later)}else{root.classList.add('shut');$('main').inert=true;V.scrollTop=0}
 
+/* ---------- album: a tapped print opens large; swipe, arrow keys or the buttons change it ---------- */
+{const L=$('look'),im=L.querySelector('img'),P=W.album||[];let k=0,x0=null;
+ const show=i=>{k=(i+P.length)%P.length;im.src=P[k];im.alt=`${named?couple:'The couple'}, photo ${k+1} of ${P.length}`;if(!calm)im.animate([{opacity:0,transform:'scale(.96)'},{}],350)};
+ all('.print').forEach((b,i)=>b.onclick=()=>{show(i);L.showModal()});
+ L.onclick=e=>{const g=e.target.dataset.go;if(g==='0'||e.target===L)L.close();else if(g)show(k+ +g)};
+ // the page behind must not turn while a photo is open
+ ['wheel','touchmove'].forEach(t=>L.addEventListener(t,e=>{e.preventDefault();e.stopPropagation()},{passive:false}));
+ L.addEventListener('keydown',e=>{e.stopPropagation();const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)show(k+d);if(d||/^(Arrow|Page|Home|End)/.test(e.key))e.preventDefault()});
+ L.addEventListener('touchstart',e=>{e.stopPropagation();x0=e.touches[0].clientX},{passive:true});
+ L.addEventListener('touchend',e=>{e.stopPropagation();const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45)show(k+(d<0?1:-1))})}
+
 /* ---------- the names page, then the couple's photos ---------- */
 [['bname',W.brideFull||W.bride||"Bride's name"],['hname',W.groomFull||W.groom||"Groom's name"]].forEach(([i,t])=>{$(i).textContent=t||'';$(i).hidden=!t});
-put('pair',[[W.bride,W.bridePhoto||'photos/bride.webp','the bride',W.brideFamily],[W.groom,W.groomPhoto||'photos/groom.webp','the groom',W.groomFamily]].map(([n,p,who,fam])=>`<div><div class="win"><div class="pane"><img data-src="${esc(p)}" alt="${esc(n?`${n}, ${who}`:who)}"><i class="leaf l"></i><i class="leaf r"></i></div></div>${n?`<h3>${esc(n)}</h3>`:''}${fam?`<p>${esc(fam)}</p>`:''}</div>`).join(''));
+put('pair',[[W.bride,W.bridePhoto||'photos/bride.webp','the bride',W.brideFamily],[W.groom,W.groomPhoto||'photos/groom.webp','the groom',W.groomFamily]].map(([n,p,who,fam])=>`<div class="who"><div class="frame"><div class="win"><div class="pane"><img data-src="${esc(p)}" alt="${esc(n?`${n}, ${who}`:who)}"><i class="leaf l"></i><i class="leaf r"></i></div></div><img class="vine" data-src="photos/garland.webp" alt=""></div><div class="bio">${n?`<h3>${esc(n)}</h3>`:''}${fam?`<p>${esc(fam)}</p>`:''}</div></div>`).join(''));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target,p=t.querySelector('.pane>img');io.unobserve(t);fetchPic(p);soon(p.decode().catch(()=>{}),6000).then(()=>{t.classList.add('seen')})}),{threshold:.35});all('.win').forEach(e=>io.observe(e));
 
 /* ---------- date, scratch, countdown ---------- */
@@ -151,7 +162,7 @@ if(!calm){P=Array.from({length:10},()=>mk(false));const pace=clock(),loop=t=>{le
 /* ---------- words arrive one by one; only the part on screen moves ---------- */
 if(!calm){root.classList.add('motion');
   all('.band h2,p.big').forEach(e=>{const w=e.textContent.trim();if(!w)return;e.innerHTML=w.split(/\s+/).map((x,i)=>`<span class="w" style="--i:${i}">${esc(x)}</span>`).join(' ');e.parentNode.classList.contains('road')||seeOnce(e)});
-  seeOnce($('tiles'));seeOnce($('form'),0,.08);seeOnce($('thanks'),()=>shower($('thanks')));seeOnce($('vows'),()=>shower($('vows')));
+  seeOnce($('tiles'));seeOnce($('shots'));seeOnce($('form'),0,.08);seeOnce($('thanks'),()=>shower($('thanks')));seeOnce($('vows'),()=>shower($('vows')));
   const lv=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('live',e.isIntersecting)),{root:V,rootMargin:'80px'});all('main>section').forEach(s=>lv.observe(s))}
 function seeOnce(el,then,part=.3){const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){el.classList.add('in-view');then&&then();o.disconnect()}},{threshold:part});o.observe(el)}
 
