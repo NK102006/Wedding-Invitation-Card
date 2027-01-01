@@ -142,7 +142,7 @@ $('form').oninput=()=>{say('');sync()};$('form').onsubmit=e=>e.preventDefault();
 $('send').onclick=e=>{sync();if(!ok())e.preventDefault();else say('Press send in WhatsApp to finish your reply.')};
 // three short steps: who is coming, which celebrations, a wish. Someone who can't come skips the second
 const parts=all('.part');let at=0;
-function step(n,move){at=n;say('');parts.forEach((p,i)=>{p.classList.toggle('now',i==n);p.classList.toggle('past',i<n);p.inert=i!=n});[...$('prog').children].forEach((d,i)=>d.classList.toggle('now',i==n));$('prog').setAttribute('aria-label',`Step ${n+1} of 3`);
+function step(n,move){at=n;all('.heads h2').forEach((h,i)=>h.classList.toggle('now',i==n));say('');parts.forEach((p,i)=>{p.classList.toggle('now',i==n);p.classList.toggle('past',i<n);p.inert=i!=n});[...$('prog').children].forEach((d,i)=>d.classList.toggle('now',i==n));$('prog').setAttribute('aria-label',`Step ${n+1} of 3`);
   const show=(e,on)=>{$(e).classList.toggle('off',!on);$(e).inert=!on};show('next',n<2);show('send',n==2);show('back',n>0);show('copy',n==2);if(move)parts[n].focus({preventScroll:true})}
 const skip=()=>$('no').checked?2:1;$('next').onclick=()=>{if(at||ok())step(at+(at?1:skip()),true)};$('back').onclick=()=>step(at-(at==2?skip():1),true);
 $('gname').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('next').click()}};step(0);
