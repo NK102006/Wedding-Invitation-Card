@@ -133,7 +133,7 @@ all('[name=come]').forEach(x=>x.onchange=()=>{const no=$('no').checked;$('form')
 const say=m=>$('msg').textContent=m,reply=()=>{const n=$('gname').value.trim(),c=Math.min(20,Math.max(1,Math.round(+cnt.value)||1)),ev=all('#which input').flatMap((x,k)=>x.checked?[E[k]]:[]),w=$('wish').value.trim(),no=$('no').checked;
   // *stars* are bold in WhatsApp; each block is separated by a blank line
   return[`💜 *${named?`${W.bride} & ${W.groom}'s Wedding`:'Wedding'}*${W.date?`\n${fmt(W.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`:''}`,
-   `*Name:* ${n}\n${no?"*Attending:* Sorry, I can't come":`*Attending:* Yes, happily\n*Guests:* ${c}`}`,
+   `*Name:* ${n}\n${no?"*Attending:* Sadly, we’ll miss it":`*Attending:* Yes, happily\n*Guests:* ${c}`}`,
    !no&&ev.length&&`*Joining you for:*\n${ev.map(e=>`• ${e.name}${e.at?` (${fmt(e.at,{weekday:'short'})} ${fmt(e.at,{day:'numeric',month:'short'})})`:''}`).join('\n')}`,
    w&&`*My wish for you:*\n${w}`].filter(Boolean).join('\n\n')},
  ok=()=>{if($('gname').value.trim())return true;step(0);say('Please add your name first.');$('gname').focus({preventScroll:true});return false};

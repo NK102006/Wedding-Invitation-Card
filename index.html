@@ -171,9 +171,9 @@ form{--gap:clamp(12px,2.6dvh,26px);display:flex;flex-direction:column;gap:var(--
 input[type=text],textarea{display:block;width:100%;margin-top:6px;padding:12px 18px;border:1px solid var(--line);border-radius:8px;font:500 18px/1.5 var(--text);background:var(--mist)}
 input[type=text]{min-height:54px}textarea{resize:none;flex:1;min-height:108px}
 input[type=text]:focus,textarea:focus{outline:0;border-color:var(--ink)}
-.yn{display:grid;grid-template-columns:1fr 1fr;margin-top:6px;padding:5px;border-radius:99px;background:var(--mist)}
+.yn{display:grid;grid-template-columns:auto auto;margin-top:6px;padding:5px;border-radius:99px;background:var(--mist)}
 .yn label,.evs label{position:relative;cursor:pointer}.yn input,.evs input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.yn span{display:grid;place-items:center;min-height:46px;padding:4px 8px;border-radius:99px;font-weight:600;text-align:center;transition:background-color .25s,color .25s}
+.yn span{display:grid;place-items:center;min-height:46px;padding:4px 6px;border-radius:99px;font-weight:600;text-align:center;text-wrap:balance;transition:background-color .25s,color .25s}
 .yn :checked+span{background:var(--ink);color:#fff}.yn :focus-visible+span,.evs :focus-visible+span{outline:3px solid var(--plum);outline-offset:3px}
 /* three short steps in one card: they lie on top of each other, so the card never changes size */
 .steps{display:grid}.part{grid-area:1/1;display:flex;flex-direction:column;gap:var(--gap);outline:0;opacity:0;visibility:hidden;transform:translateX(36px);transition:opacity .3s,transform .5s cubic-bezier(.2,.9,.3,1),visibility 0s .3s}.part.past{transform:translateX(-36px)}
@@ -228,14 +228,14 @@ input[type=text]:focus,textarea:focus{outline:0;border-color:var(--ink)}
 <div class="pray" lang="sa-Gujr"><b>॥ શ્રી ગણેશાય નમઃ ॥</b>વક્રતુણ્ડ મહાકાય સૂર્યકોટિ સમપ્રભ ।<br>નિર્વિઘ્નં કુરુ મે દેવ સર્વકાર્યેષુ સર્વદા ॥</div></div><i class="stop"></i><i class="stop b"></i></section>
 
 <section id="invite" class="band page"><img class="corner" data-src="photos/corner.webp" alt=""><img class="corner r" data-src="photos/corner.webp" alt=""><div class="in">
-<h2>Together with our families, we invite you</h2>
+<h2>Together with our families,</h2>
 <p class="big" data-t="message"></p></div><div class="meadow"></div></section>
 
 <section id="duo" class="page" aria-label="The bride and the groom"><img data-src="photos/field.webp" alt="Pooja and Ninad walking hand in hand through a lavender field"><div class="vows" id="vows"><div class="one"><h2 id="bname"></h2></div><div class="weds">weds</div><div class="one him"><h2 id="hname"></h2></div></div></section>
 
 <section id="couple" class="band page"><div class="in"><h2 id="pairh">The bride and the groom</h2><div class="pair" id="pair"></div></div><div class="meadow"></div></section>
 
-<section id="album" class="band page"><div class="in"><h2>A day in the lavender</h2><div class="shots" id="shots"></div></div><div class="meadow"></div></section>
+<section id="album" class="band page"><div class="in"><h2>Blooming in Love</h2><div class="shots" id="shots"></div></div><div class="meadow"></div></section>
 <dialog id="look" aria-label="Photo"><img alt=""><div><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-go="0">Close</button></div></dialog>
 
 <section id="date" class="band page"><div class="in"><h2>Scratch the card to find the date</h2><img class="sprig" data-src="photos/sprig.webp" alt="">
@@ -253,7 +253,7 @@ input[type=text]:focus,textarea:focus{outline:0;border-color:var(--ink)}
 <section id="rsvp" class="band page"><img class="corner r" data-src="photos/corner.webp" alt=""><div class="in"><form id="form" autocomplete="on">
 <div class="ask"><h2>Will you celebrate with us?</h2><p id="by">Please reply by <span data-t="replyBy"></span>.</p></div>
 <div class="steps"><div class="part" tabindex="-1"><label for="gname">Your name<input type="text" id="gname" name="name" autocomplete="name" maxlength="80"></label>
-<fieldset><legend>Can you come?</legend><div class="yn"><label><input type="radio" name="come" id="yes" value="yes" checked><span>Yes, happily</span></label><label><input type="radio" name="come" id="no" value="no"><span>Sorry, I can't</span></label></div></fieldset>
+<fieldset><legend>Can you come?</legend><div class="yn"><label><input type="radio" name="come" id="yes" value="yes" checked><span>Yes, happily</span></label><label><input type="radio" name="come" id="no" value="no"><span>Sadly, We’ll Miss It</span></label></div></fieldset>
 <div class="count"><div class="guests"><label for="count">How&nbsp;many of&nbsp;you?</label><div class="step"><button type="button" id="less" aria-label="One guest fewer">&minus;</button><input type="number" id="count" min="1" max="20" value="2" inputmode="numeric"><button type="button" id="more" aria-label="One guest more">+</button></div></div><p id="miss">We will miss you. You can still leave a wish for the couple.</p></div></div>
 <div class="part" tabindex="-1"><fieldset><legend>Which celebrations?</legend><div class="evs" id="which"></div></fieldset></div>
 <div class="part" tabindex="-1"><label for="wish">A wish for the couple<textarea id="wish" rows="3" maxlength="400"></textarea></label></div></div>
@@ -261,7 +261,7 @@ input[type=text]:focus,textarea:focus{outline:0;border-color:var(--ink)}
 <div class="go"><button type="button" class="rib" id="next"><span>Next</span></button><a class="rib" id="send" target="_blank" rel="noopener" href="#rsvp"><span>Reply on WhatsApp</span></a></div>
 <div class="foot"><button type="button" class="link" id="back">Back</button><button type="button" class="link" id="copy">Copy my reply</button></div></form></div></section>
 
-<section id="end" class="band page"><canvas id="sky"></canvas><div class="in"><div class="thanks" id="thanks"><p class="dhan" lang="hi">धन्यवाद</p><h2>Thank you for joining us</h2><p class="bless">Your love and blessings make our celebration complete.</p><p class="from" id="from"></p><p class="note" data-t="note"></p></div><div class="both" id="both"></div></div><div class="meadow"></div></section>
+<section id="end" class="band page"><canvas id="sky"></canvas><div class="in"><div class="thanks" id="thanks"><p class="dhan" lang="hi">धन्यवाद</p><h2>Thank you for joining us</h2><p class="bless">Your presence, love and blessings will make our celebration truly memorable.</p><p class="from" id="from"></p><p class="note" data-t="note"></p></div><div class="both" id="both"></div></div><div class="meadow"></div></section>
 </main>
 <canvas id="petals" aria-hidden="true"></canvas>
 <div class="fab"><button id="snd" aria-pressed="false" aria-label="Music"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path class="on1" d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="off1" d="m16 9 6 6m0-6-6 6"/></svg></button></div>
@@ -272,10 +272,10 @@ const WEDDING = {
   // leave anything blank ('') and the page hides it
   bride:'Pooja', groom:'Ninad', city:'',                  // first names. The names page shows "Bride's name" and "Groom's name" until these are filled in
   brideFull:'', brideFamily:'Daughter of Dakshaben and Chandreshbhai Patel', bridePhoto:'photos/pooja.webp',
-  groomFull:'', groomFamily:'Son of Shashikalaben and the late Samirbhai Navinchandra Raval', groomPhoto:'photos/ninad.webp',
+  groomFull:'', groomFamily:'Son of Shashikalaben and the late Samirbhai Navinchandra Rawal', groomPhoto:'photos/ninad.webp',
   album:['photos/canopy.webp','photos/carriage.webp','photos/hearts.webp','photos/love.webp'], // four photos: two tall, then two wide. Use [] to hide the page
   togetherPhoto:'photos/together.webp',        // the photo on the thank-you page
-  message:'With the blessings of our elders, please join us for days of colour, music and good food as we begin our life together.',
+  message:'With the love and blessings of our elders, we joyfully invite you to join us for a beautiful celebration filled with vibrant colours, soulful music, cherished traditions and delightful feasts, as we come together to celebrate the beginning of our forever.',
   date:'2027-02-11T19:30:00+05:30',                                      // wedding date and time, e.g. 2030-01-31T18:30:00+05:30
   venue:'Belicia Greens Party Plot', address:'Behind Vaishnodevi Temple, S.G. Highway, Vaishnodevi Circle, Ahmedabad',
   travel:'',
@@ -283,14 +283,14 @@ const WEDDING = {
   venuePhoto:'',                         // a photo of the venue, e.g. photos/venue.jpg
   mapSearch:'Belicia Greens Party Plot, Vaishnodevi Circle, Ahmedabad', replyBy:'',
   whatsapp:'',                                  // your number with country code, digits only, e.g. 91XXXXXXXXXX
-  music:'',                                     // your own song file, e.g. song.mp3 (blank plays the built-in tune)
+  music:'song.mp3',                                     // your own song file, e.g. song.mp3 (blank plays the built-in tune)
   note:'Only Blessings - No Gifts',               // shown on the thank-you page
   events:[ // photo = background picture, focus = the part to keep in view; at = start, written like the date above; map = what Get directions searches for, if not the place; fx = what moves on that screen: powder, leaves, lights, confetti, embers or sparkle; means = the name in English; info = an extra line; when = the date line, if it should read differently from at
-    {name:'Mehendi',means:'Henna ceremony',photo:'photos/mehendi.webp',focus:'50% 0%',at:'2027-02-09T16:00:00+05:30',place:'B-2/179, Madhuvrund Society, Nilkanth Mahadev Road, Ghatlodiya, Ahmedabad',wear:'Greens and florals',fx:'leaves',ink:'#2f6b4d',ground:'#dcebdf'},
-    {name:'Ganesh Sthapana & Griha Shanti',means:'Prayers to begin the celebrations',photo:'photos/sthapana.webp',focus:'50% 60%',at:'2027-02-10T07:15:00+05:30',when:'Wednesday 10 February',info:'Sthapana 7:15 am, Griha Shanti 8:15 am',place:'B-2/179, Madhuvrund Society, Nilkanth Mahadev Road, Ghatlodiya, Ahmedabad',wear:'',fx:'sparkle',ink:'#80540a',ground:'#fbf1d3'},
-    {name:'Haldi',means:'Turmeric ceremony',photo:'photos/haldi.webp',focus:'74% 50%',at:'2027-02-10T13:30:00+05:30',map:'Prime Banquet Hall, Swanik Arcade, K.K. Nagar Road, Ghatlodiya, Ahmedabad',place:'Prime Banquet Hall, Second Floor, Swanik Arcade, beside Menarav Hall, K.K. Nagar–Pragatinagar Road, Ghatlodiya, Ahmedabad',wear:'Yellow, and nothing you mind staining',fx:'powder',ink:'#80540a',ground:'#fbf1d3'},
-    {name:'Jaan Aagman',means:'Arrival of the groom’s procession',photo:'photos/baraat.webp',focus:'53% 50%',at:'2027-02-11T16:30:00+05:30',place:'Belicia Greens Party Plot',wear:'Turbans will be tied at the gate',fx:'confetti',ink:'#1f6475',ground:'#dbeaf0'},
-    {name:'Hast Melap',means:'Joining of hands, the wedding ceremony',photo:'photos/vivah.webp',focus:'36% 50%',at:'2027-02-11T19:30:00+05:30',place:'Belicia Greens Party Plot',wear:'Traditional Indian',fx:'embers',ink:'#96406a',ground:'#f8e2ea'}
+    {name:'Mehendi',means:'Henna ceremony',photo:'photos/mehendi.webp',focus:'50% 0%',at:'2027-02-09T16:00:00+05:30',map:'23.071329,72.555504',place:'B-2/179, Madhuvrund Society, Nilkanth Mahadev Road, Ghatlodiya, Ahmedabad',wear:'Greens and florals',fx:'leaves',ink:'#2f6b4d',ground:'#dcebdf'},
+    {name:'Ganesh Sthapana & Griha Shanti',means:'An Auspicious Beginning',photo:'photos/sthapana.webp',focus:'50% 60%',at:'2027-02-10T07:15:00+05:30',when:'Wednesday 10 February',info:'Sthapana 7:15 am, Griha Shanti 8:15 am',map:'23.071329,72.555504',place:'B-2/179, Madhuvrund Society, Nilkanth Mahadev Road, Ghatlodiya, Ahmedabad',wear:'',fx:'sparkle',ink:'#80540a',ground:'#fbf1d3'},
+    {name:'Haldi',means:'Rang-e-Shagun',photo:'photos/haldi.webp',focus:'74% 50%',at:'2027-02-10T13:30:00+05:30',map:'Prime Banquet Hall, Swanik Arcade, K.K. Nagar Road, Ghatlodiya, Ahmedabad',place:'Prime Banquet Hall, Second Floor, Swanik Arcade, beside Menarav Hall, K.K. Nagar–Pragatinagar Road, Ghatlodiya, Ahmedabad',wear:'Shades of Yellow',fx:'powder',ink:'#80540a',ground:'#fbf1d3'},
+    {name:'Jaan Aagman',means:'The Grand Arrival of the Groom’s Procession',photo:'photos/baraat.webp',focus:'53% 50%',at:'2027-02-11T16:30:00+05:30',place:'Belicia Greens Party Plot',wear:'Turbans will be tied at the gate',fx:'confetti',ink:'#1f6475',ground:'#dbeaf0'},
+    {name:'Hast Melap',means:'The Sacred Union of Two Souls',photo:'photos/vivah.webp',focus:'36% 50%',at:'2027-02-11T19:30:00+05:30',place:'Belicia Greens Party Plot',wear:'Traditional Indian',fx:'embers',ink:'#96406a',ground:'#f8e2ea'}
     // not on the printed card, so hidden. To show one, remove the // and add its date
     //,{name:'Sangeet',  photo:'photos/sangeet.webp',focus:'30% 50%',at:'',place:'',wear:'Anything you can dance in',fx:'lights',ink:'#5c3f9c',ground:'#d9ccf5'}
     //,{name:'Reception',photo:'photos/reception.webp',focus:'40% 50%',at:'',place:'',wear:'Formal, with a little sparkle',fx:'sparkle',ink:'#37568f',ground:'#cbdcf6'}
